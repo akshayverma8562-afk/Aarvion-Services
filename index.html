@@ -6,137 +6,257 @@
   <title>Aarvion Services India Pvt. Ltd.</title>
   <meta name="description" content="Aarvion Services India Pvt. Ltd. - modern, reliable and efficient business solutions." />
   <style>
-    :root{--blue:#1b355e;--blue-2:#3c4f6d;--bg:#f5f6f7;--muted:#6b6b6b}
+    :root{--brand:#333333;--brand-2:#444444;--bg:#f5f6f7;--muted:#6b6b6b}
     *{box-sizing:border-box}
-    body {margin: 0;font-family: Arial, Helvetica, sans-serif;background: var(--bg);color: #222;-webkit-font-smoothing:antialiased;}
-    header {background: linear-gradient(90deg, var(--blue), var(--blue-2));padding: 12px 20px;display: flex;align-items: center;justify-content: space-between;color: #fff;position: sticky;top: 0;z-index: 50;}
-    .logo img{height:56px;display:block}
+    body{margin:0;font-family:Inter, Arial, Helvetica, sans-serif;background:var(--bg);color:#222}
+    header{background:linear-gradient(90deg,var(--brand),var(--brand-2));padding:6px 20px;display:flex;align-items:center;justify-content:space-between;color:#fff;position:sticky;top:0;z-index:50}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo svg{height:48px}
     nav{display:flex;gap:18px;align-items:center}
-    nav a{color:#fff;text-decoration:none;font-weight:600}
-    .menu-toggle{display:none;border:0;background:transparent;color:#fff;font-size:22px}
-    .hero {padding: 80px 20px;text-align: center;background: #e9eef5;}
-    .hero h1 {font-size: 42px;color: var(--blue);margin:0 0 10px 0;}
-    .hero p {font-size: 17px;max-width: 900px;margin: 0 auto;color:var(--muted)}
-    section {padding:50px 20px;max-width:1100px;margin:0 auto}
-    h2{color:var(--blue);margin-bottom:18px}
-    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-    .service-box{background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
-    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    nav a{color:#fff;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:6px}
+    nav a.active{background:rgba(255,255,255,0.08)}
+    .menu-toggle{display:none}
+
+    /* Fullpage hero slider */
+    .hero-slider{position:relative;height:calc(100vh - 64px);overflow:hidden}
+    .slide{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity 800ms ease;opacity:0}
+    .slide.active{opacity:1}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.55) 70%);}
+    .hero-content{position:relative;z-index:3;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center;padding:20px}
+    .hero-content h1{font-size:48px;margin:0 0 12px 0;color:#fff;letter-spacing:0.5px}
+    .hero-content p{font-size:20px;max-width:900px;color:#f1f5f9}
+    .slider-controls{position:absolute;left:20px;bottom:20px;z-index:4;display:flex;gap:10px}
+    .dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer}
+    .dot.active{background:#fff}
+
+    .container{max-width:1100px;margin:0 auto;padding:40px 20px}
+    section{padding:40px 0}
+    h2{color:var(--brand);margin-bottom:14px}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .card{background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+
+    /* Career list */
+    .job-list{display:grid;gap:12px}
+    .job{background:#fff;padding:14px;border-radius:8px;border-left:4px solid var(--brand);}
+
+    /* Contact form */
     form{background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
-    label{display:block;font-weight:600;margin-bottom:6px;color:var(--blue)}
-    input[type=text], input[type=email], textarea{width:100%;padding:10px;border:1px solid #e1e6ea;border-radius:6px;margin-bottom:12px}
-    button{background:var(--blue);color:#fff;border:0;padding:10px 14px;border-radius:6px;font-weight:700;cursor:pointer}
-    .info{padding:18px}
-    footer{background:var(--blue);color:#fff;padding:22px;text-align:center;margin-top:40px}
-    @media (max-width:800px){ .contact-grid{grid-template-columns:1fr} header{padding:10px} .menu-toggle{display:block} nav{position:absolute;right:10px;top:68px;background:linear-gradient(90deg,var(--blue),var(--blue-2));padding:10px;border-radius:8px;display:none;flex-direction:column} nav.show{display:flex} }
+    label{display:block;font-weight:700;margin-bottom:6px;color:var(--brand)}
+    input,textarea,select{width:100%;padding:10px;border:1px solid #e6e9ec;border-radius:6px;margin-bottom:12px}
+    button{background:var(--brand);color:#fff;border:0;padding:10px 14px;border-radius:6px;cursor:pointer;font-weight:700}
+
+    footer{background:var(--brand);color:#fff;padding:22px;text-align:center;margin-top:40px}
+
+    @media(max-width:800px){nav{display:none}.menu-toggle{display:block}.hero-content h1{font-size:32px}}
   </style>
 </head>
 <body>
+
 <header>
   <div class="logo">
-    <!-- Inline SVG logo: scalable vector 'A' with silver swoosh -->
-    <svg width="156" height="56" viewBox="0 0 156 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aarvion A logo">
-      <title>Aarvion Services logo</title>
+    <!-- simple inline SVG logo -->
+    <svg viewBox="0 0 156 56" xmlns="http://www.w3.org/2000/svg" aria-label="Aarvion logo">
       <defs>
-        <linearGradient id="g1" x1="0%" x2="100%" y1="0%" y2="0%">
-          <stop offset="0%" stop-color="#173153"/>
-          <stop offset="100%" stop-color="#2e4b6a"/>
-        </linearGradient>
-        <linearGradient id="g2" x1="0%" x2="100%" y1="0%" y2="0%">
-          <stop offset="0%" stop-color="#bfc3c6"/>
-          <stop offset="100%" stop-color="#9aa0a4"/>
-        </linearGradient>
+        <linearGradient id="g1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#1b4db1"/></linearGradient>
+        <linearGradient id="g2"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#5fa3ff"/></linearGradient>
       </defs>
-      <!-- Stylized A -->
       <g transform="translate(6,4)">
         <path d="M45 2 L70 46 L55 46 L41 18 L27 46 L13 46 Z" fill="url(#g1)" />
-        <!-- swoosh -->
         <path d="M10 34 C28 22, 52 18, 78 26" fill="none" stroke="url(#g2)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
       </g>
     </svg>
+    <div style="color:#fff;font-weight:700">Aarvion Services</div>
   </div>
-  <button class="menu-toggle" aria-label="menu" onclick="toggleMenu()">☰</button>
+
+  <button class="menu-toggle" aria-label="menu">☰</button>
   <nav id="mainNav">
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
+    <a href="#/" data-link>/ Home</a>
+    <a href="#/about" data-link>About</a>
+    <a href="#/services" data-link>Services</a>
+    <a href="#/career" data-link>Careers</a>
+    <a href="#/contact" data-link>Contact</a>
   </nav>
 </header>
 
-<div class="hero">
-  <h1>Aarvion Services India Pvt. Ltd.</h1>
-  <p>Delivering modern, reliable and efficient business solutions with trust and excellence.</p>
-</div>
+<main id="app">
+  <!-- Home / Fullpage hero with three images -->
+  <section class="hero-slider" id="page-home">
+    <div class="slide active" style="background-image:url('assets/slide1.jpg')"></div>
+    <div class="slide" style="background-image:url('assets/slide2.jpg')"></div>
+    <div class="slide" style="background-image:url('assets/slide3.jpg')"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Aarvion Services India Pvt. Ltd.</h1>
+      <p>Delivering modern, reliable and efficient business solutions — back office support, financial services, IT outsourcing, customer support and university admission assistance.</p>
+    </div>
+    <div class="slider-controls" id="dots"></div>
+  </section>
 
-<section id="about">
-  <h2>About Us</h2>
-  <p>
-    Aarvion Services India Pvt. Ltd. is a modern service-based company committed to providing end-to-end solutions
-    across multiple domains. We believe in professional excellence, customer satisfaction, and delivering
-    world-class results with efficiency and trust.
-  </p>
-</section>
+  <!-- About page content -->
+  <section id="page-about" style="display:none">
+    <div class="container">
+      <h2>About Us</h2>
+      <p>
+        Aarvion Services India Pvt. Ltd. is a diversified service-based company delivering modern, reliable
+        and efficient solutions across multiple domains. We are led by our Founder &amp; CEO <strong>Ravi Shankar Mishra</strong>
+        and our Chief Technology Officer <strong>Akshay Verma</strong>. Together they bring extensive expertise in business
+        operations, technology and customer experience.
+      </p>
+      <p>
+        The company is registered in <strong>Financial District, Hyderabad, Telangana</strong> and works with many clients
+        and partners across India. We specialize in professional back-office support, financial services (loans & insurance assistance),
+        IT support & outsourcing, customer support operations, and university admission help-centres for students.
+      </p>
+    </div>
+  </section>
 
-<section id="services">
-  <h2>Our Services</h2>
-  <div class="services-grid">
-    <div class="service-box">
-      <h3>Business Consulting</h3>
-      <p>Strategy, process improvements and operational support to help your business grow.</p>
+  <!-- Services page (separate page simulated) -->
+  <section id="page-services" style="display:none">
+    <div class="container">
+      <h2>Our Services</h2>
+      <div class="services-grid">
+        <div class="card">
+          <h3>Back Office Support</h3>
+          <p>End-to-end back-office operations: data entry, reconciliation, document processing and record management.</p>
+        </div>
+        <div class="card">
+          <h3>Financial Services</h3>
+          <p>Loan assistance, insurance processing support, KYC facilitation and liaison with financial institutions.</p>
+        </div>
+        <div class="card">
+          <h3>Customer Support</h3>
+          <p>Omni-channel customer support solutions — phone, email, chat and ticketing systems with SLA-driven delivery.</p>
+        </div>
+        <div class="card">
+          <h3>Admission Help Centre</h3>
+          <p>End-to-end student admission support for universities including application processing, counselling and follow-ups.</p>
+        </div>
+        <div class="card">
+          <h3>IT Support & Outsourcing</h3>
+          <p>Managed IT services, technical support, helpdesk outsourcing, and remote infrastructure management to keep your business running smoothly.</p>
+        </div>
+      </div>
     </div>
-    <div class="service-box">
-      <h3>Digital Solutions</h3>
-      <p>Web & mobile apps, automation and integrations that make your operations efficient.</p>
-    </div>
-    <div class="service-box">
-      <h3>Data & Analytics</h3>
-      <p>Actionable insights, dashboards and reporting to support decision-making.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="contact">
-  <h2>Contact Us</h2>
-  <div class="contact-grid">
-    <form id="contactForm" action="https://formspree.io/f/yourFormID" method="POST">
-      <label for="name">Full Name</label>
-      <input id="name" name="name" type="text" required>
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" required>
-      <label for="message">Message</label>
-      <textarea id="message" name="message" rows="6" required></textarea>
-      <input type="text" name="_gotcha" style="display:none">
-      <button type="submit">Send Message</button>
-      <p id="formStatus" style="margin-top:8px;color:var(--muted)"></p>
-    </form>
-    <div class="info">
-      <p><strong>Email:</strong> info@aarvionservices.com</p>
-      <p><strong>Phone:</strong> +91-XXXXXXXXXX</p>
-      <p><strong>Address:</strong> India</p>
-      <p style="margin-top:18px;color:var(--muted)">To make the contact form operational: sign up at Formspree (https://formspree.io), create a form and replace the <code>yourFormID</code> in the form's <code>action</code> attribute with your real Formspree form ID. Alternatively I can wire a small serverless endpoint for you.</p>
+  <!-- Careers page -->
+  <section id="page-career" style="display:none">
+    <div class="container">
+      <h2>Careers at Aarvion</h2>
+      <p>We're growing — join our team. We look for motivated people across operations, sales and client servicing.</p>
+      <div class="job-list">
+        <div class="job">
+          <strong>Executive — Customer Support</strong>
+          <div>Location: Remote / India · Experience: 0–2 yrs · Apply: careers@aarvionservices.com</div>
+        </div>
+        <div class="job">
+          <strong>Back Office Analyst</strong>
+          <div>Location: Remote / India · Experience: 1–3 yrs · Apply: careers@aarvionservices.com</div>
+        </div>
+        <div class="job">
+          <strong>Business Development Associate (BDA)</strong>
+          <div>Location: Remote / India · Experience: 1–3 yrs · Apply: careers@aarvionservices.com</div>
+        </div>
+        <div class="job">
+          <strong>Team Leader</strong>
+          <div>Location: Remote / India · Experience: 2–4 yrs · Apply: careers@aarvionservices.com</div>
+        </div>
+        <div class="job">
+          <strong>Part-time HR cum Talent Acquisition Associate</strong>
+          <div>Location: Remote / India · Experience: 1–3 yrs · Apply: careers@aarvionservices.com</div>
+        </div>
+        <div class="job">
+          <strong>Digital Marketing Executive</strong>
+          <div>Location: Remote / India · Experience: 1–3 yrs · Apply: careers@aarvionservices.com</div>
+        </div>
+        <div class="job">
+          <strong>Sales Manager</strong>
+          <div>Location: Remote / India · Experience: 3+ yrs · Apply: careers@aarvionservices.com</div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- Contact page -->
+  <section id="page-contact" style="display:none">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start">
+        <form id="contactForm" action="https://formspree.io/f/yourFormID" method="POST">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+
+          <input type="text" name="_gotcha" style="display:none">
+          <button type="submit">Send Message</button>
+          <p id="formStatus" style="margin-top:8px;color:var(--muted)"></p>
+        </form>
+
+        <div class="card">
+          <p><strong>Email:</strong> info@aarvionservices.com</p>
+          <p><strong>Phone:</strong> +91-7060638863</p>
+          <p><strong>Service Address:</strong> Sheetal Nagar, Mainpuri, Uttar Pradesh, 205001</p>
+          <p><strong>Registered Address:</strong> Financial District, Hyderabad, Telangana, India, PIN-500008</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <footer>
-  © 2025 Aarvion Services India Pvt. Ltd. All Rights Reserved.
+  © 2025 Aarvion Services India Pvt. Ltd. All Rights Reserved. Contact: +91-7060638863
 </footer>
 
 <script>
-  function toggleMenu(){document.getElementById('mainNav').classList.toggle('show')}
+  // Simple client-side router (hash-based) to simulate separate pages
+  const routes = ['/', '/about', '/services', '/career', '/contact'];
+  function showRoute(route){
+    // hide all
+    routes.forEach(r => {
+      const id = 'page-' + (r==='/'? 'home' : r.replace('/',''));
+      const el = document.getElementById(id);
+      if(el) el.style.display = (r===route) ? '' : 'none';
+    });
+
+    // update nav active
+    document.querySelectorAll('#mainNav a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#'+route);
+    });
+  }
+
+  function handleHash(){
+    const hash = location.hash.replace('#','') || '/';
+    const route = routes.includes(hash) ? hash : '/';
+    showRoute(route);
+  }
+
+  window.addEventListener('hashchange', handleHash);
+  window.addEventListener('load', () => { if(!location.hash) location.hash = '#/'; handleHash(); });
+
+  // Basic form submit handler (Formspree)
   const form = document.getElementById('contactForm');
-  form.addEventListener('submit', async (e)=>{
-    e.preventDefault();
-    const status = document.getElementById('formStatus');
-    status.textContent = 'Sending...';
-    const data = new FormData(form);
-    try{
-      const res = await fetch(form.action, {method:'POST', body: data, headers:{'Accept':'application/json'}});
-      if(res.ok){status.textContent='Thanks — we received your message.'; form.reset();}
-      else{const json = await res.json(); status.textContent = json?.error || 'Submission failed — please try again later.'}
-    }catch(err){status.textContent='Network error — please try again.'}
-    setTimeout(()=>status.textContent='',5000);
-  });
+  if(form){
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      status.textContent = 'Sending...';
+      const data = new FormData(form);
+      try{
+        const res = await fetch(form.action, {method:'POST', body: data, headers:{'Accept':'application/json'}});
+        if(res.ok){status.textContent='Thanks — we received your message.'; form.reset();}
+        else{const json = await res.json(); status.textContent = json?.error || 'Submission failed — please try again later.'}
+      }catch(err){status.textContent='Network error — please try again.'}
+      setTimeout(()=>status.textContent='',5000);
+    });
+  }
+
+  function toggleMenu(){document.getElementById('mainNav').classList.toggle('show')}
 </script>
 
 </body>
