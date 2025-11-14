@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarvion Services India Pvt. Ltd.</title>
+  <meta name="description" content="Aarvion Services India Pvt. Ltd. - modern, reliable and efficient business solutions." />
+  <style>
+    :root{--blue:#1b355e;--blue-2:#3c4f6d;--bg:#f5f6f7;--muted:#6b6b6b}
+    *{box-sizing:border-box}
+    body {margin: 0;font-family: Arial, Helvetica, sans-serif;background: var(--bg);color: #222;-webkit-font-smoothing:antialiased;}
+    header {background: linear-gradient(90deg, var(--blue), var(--blue-2));padding: 12px 20px;display: flex;align-items: center;justify-content: space-between;color: #fff;position: sticky;top: 0;z-index: 50;}
+    .logo img{height:56px;display:block}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:#fff;text-decoration:none;font-weight:600}
+    .menu-toggle{display:none;border:0;background:transparent;color:#fff;font-size:22px}
+    .hero {padding: 80px 20px;text-align: center;background: #e9eef5;}
+    .hero h1 {font-size: 42px;color: var(--blue);margin:0 0 10px 0;}
+    .hero p {font-size: 17px;max-width: 900px;margin: 0 auto;color:var(--muted)}
+    section {padding:50px 20px;max-width:1100px;margin:0 auto}
+    h2{color:var(--blue);margin-bottom:18px}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+    .service-box{background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    form{background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+    label{display:block;font-weight:600;margin-bottom:6px;color:var(--blue)}
+    input[type=text], input[type=email], textarea{width:100%;padding:10px;border:1px solid #e1e6ea;border-radius:6px;margin-bottom:12px}
+    button{background:var(--blue);color:#fff;border:0;padding:10px 14px;border-radius:6px;font-weight:700;cursor:pointer}
+    .info{padding:18px}
+    footer{background:var(--blue);color:#fff;padding:22px;text-align:center;margin-top:40px}
+    @media (max-width:800px){ .contact-grid{grid-template-columns:1fr} header{padding:10px} .menu-toggle{display:block} nav{position:absolute;right:10px;top:68px;background:linear-gradient(90deg,var(--blue),var(--blue-2));padding:10px;border-radius:8px;display:none;flex-direction:column} nav.show{display:flex} }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <!-- Inline SVG logo: scalable vector 'A' with silver swoosh -->
+    <svg width="156" height="56" viewBox="0 0 156 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aarvion A logo">
+      <title>Aarvion Services logo</title>
+      <defs>
+        <linearGradient id="g1" x1="0%" x2="100%" y1="0%" y2="0%">
+          <stop offset="0%" stop-color="#173153"/>
+          <stop offset="100%" stop-color="#2e4b6a"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0%" x2="100%" y1="0%" y2="0%">
+          <stop offset="0%" stop-color="#bfc3c6"/>
+          <stop offset="100%" stop-color="#9aa0a4"/>
+        </linearGradient>
+      </defs>
+      <!-- Stylized A -->
+      <g transform="translate(6,4)">
+        <path d="M45 2 L70 46 L55 46 L41 18 L27 46 L13 46 Z" fill="url(#g1)" />
+        <!-- swoosh -->
+        <path d="M10 34 C28 22, 52 18, 78 26" fill="none" stroke="url(#g2)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </svg>
+  </div>
+  <button class="menu-toggle" aria-label="menu" onclick="toggleMenu()">☰</button>
+  <nav id="mainNav">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Aarvion Services India Pvt. Ltd.</h1>
+  <p>Delivering modern, reliable and efficient business solutions with trust and excellence.</p>
+</div>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>
+    Aarvion Services India Pvt. Ltd. is a modern service-based company committed to providing end-to-end solutions
+    across multiple domains. We believe in professional excellence, customer satisfaction, and delivering
+    world-class results with efficiency and trust.
+  </p>
+</section>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="services-grid">
+    <div class="service-box">
+      <h3>Business Consulting</h3>
+      <p>Strategy, process improvements and operational support to help your business grow.</p>
+    </div>
+    <div class="service-box">
+      <h3>Digital Solutions</h3>
+      <p>Web & mobile apps, automation and integrations that make your operations efficient.</p>
+    </div>
+    <div class="service-box">
+      <h3>Data & Analytics</h3>
+      <p>Actionable insights, dashboards and reporting to support decision-making.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-grid">
+    <form id="contactForm" action="https://formspree.io/f/yourFormID" method="POST">
+      <label for="name">Full Name</label>
+      <input id="name" name="name" type="text" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required></textarea>
+      <input type="text" name="_gotcha" style="display:none">
+      <button type="submit">Send Message</button>
+      <p id="formStatus" style="margin-top:8px;color:var(--muted)"></p>
+    </form>
+    <div class="info">
+      <p><strong>Email:</strong> info@aarvionservices.com</p>
+      <p><strong>Phone:</strong> +91-XXXXXXXXXX</p>
+      <p><strong>Address:</strong> India</p>
+      <p style="margin-top:18px;color:var(--muted)">To make the contact form operational: sign up at Formspree (https://formspree.io), create a form and replace the <code>yourFormID</code> in the form's <code>action</code> attribute with your real Formspree form ID. Alternatively I can wire a small serverless endpoint for you.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Aarvion Services India Pvt. Ltd. All Rights Reserved.
+</footer>
+
+<script>
+  function toggleMenu(){document.getElementById('mainNav').classList.toggle('show')}
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const status = document.getElementById('formStatus');
+    status.textContent = 'Sending...';
+    const data = new FormData(form);
+    try{
+      const res = await fetch(form.action, {method:'POST', body: data, headers:{'Accept':'application/json'}});
+      if(res.ok){status.textContent='Thanks — we received your message.'; form.reset();}
+      else{const json = await res.json(); status.textContent = json?.error || 'Submission failed — please try again later.'}
+    }catch(err){status.textContent='Network error — please try again.'}
+    setTimeout(()=>status.textContent='',5000);
+  });
+</script>
+
+</body>
+</html>
